@@ -7,16 +7,18 @@ public:
         int n=nums.size();
 
         vector<int>avg(n);
+        avg[n-1]=abs(sum/n);
+
         long long first=0;
-        for(int i=0;i<n;i++)
+        for(int i=0;i<n-1;i++)
         {
             first+=nums[i];
             long long last=sum-first;
 
             int firsti=i+1;
             int lasti=n-i-1;
-            if(lasti!=0) avg[i]=abs( (first/firsti)-(last/lasti) );
-            else avg[i]=abs(sum/n);
+            avg[i]=abs( (first/firsti)-(last/lasti) );
+            
         }
         
         int idx=0;
