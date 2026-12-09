@@ -45,7 +45,8 @@ public:
 
         vector<vector<int>>res;
         int i=0;
-        while(k-- && i<ans.size())
+        k=min({k,(int)ans.size()});
+        while(k--)
         {
             res.push_back({ans[i][2],ans[i][3]});
             i++;
